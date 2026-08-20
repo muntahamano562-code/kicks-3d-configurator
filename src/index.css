@@ -1,0 +1,243 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#root {
+  display: block;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #0f1020;
+}
+
+.scene canvas {
+  display: block;
+  touch-action: none;
+}
+
+.panel {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 10;
+  max-width: 260px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(18, 20, 34, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f3f4f6;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+.panel-head h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.panel-head p {
+  margin: 4px 0 16px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.swatches {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swatch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f3f4f6;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.swatch:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.swatch:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.swatch[aria-pressed='true'] {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.swatch-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.swatch-check {
+  position: absolute;
+  right: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+  .swatch-name {
+    flex: 1;
+  }
+
+  .rotate-toggle {
+    margin-top: 16px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #f3f4f6;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .rotate-toggle:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .rotate-toggle:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  .rotate-toggle[aria-pressed='true'] {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .rotate-state {
+    font-size: 14px;
+    color: #ffffff;
+  }
+
+  .rotate-toggle:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .loading-fallback,
+  .static-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #f3f4f6;
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+
+  .static-card {
+    max-width: 320px;
+    padding: 28px;
+    border-radius: 18px;
+    background: rgba(18, 20, 34, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .static-swatch {
+    width: 120px;
+    height: 72px;
+    margin: 0 auto 18px;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+
+  .static-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+
+  .static-color {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #9ca3af;
+  }
+
+  .static-reason {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #c7cad6;
+  }
+
+@media (max-width: 600px) {
+  .panel {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 100%;
+    border-radius: 16px 16px 0 0;
+    padding: 14px 16px 18px;
+  }
+
+  .panel-head p {
+    margin-bottom: 12px;
+  }
+
+  .swatches {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+  }
+
+  .swatch {
+    flex: 0 0 auto;
+    width: auto;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    min-width: 92px;
+  }
+
+  .swatch-name {
+    font-size: 12px;
+    text-align: center;
+  }
+}
